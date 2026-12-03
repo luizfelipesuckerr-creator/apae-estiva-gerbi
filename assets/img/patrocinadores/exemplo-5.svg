@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 200" width="400" height="200">
+  <rect width="400" height="200" fill="#fff"/>
+  <circle cx="92" cy="100" r="58" fill="#11707c"/>
+  <g transform="translate(56 64) scale(3)" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H20v15H5.5A1.5 1.5 0 0 0 4 19.5zM4 19.5A1.5 1.5 0 0 0 5.5 21H20"/><path d="M8 7h8M8 10.5h6"/></g>
+  <text x="170" y="96" fill="#1b2533" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700">Parceiro</text>
+  <text x="170" y="136" fill="#11707c" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700">Exemplo 2</text>
+</svg>

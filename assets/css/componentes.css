@@ -1,0 +1,691 @@
+/* =====================================================================
+   COMPONENTES: botões, cards, etiquetas, progresso, avisos, listas
+   ===================================================================== */
+
+/* ---------- Botões (grandes, com ícone + texto) ---------- */
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6em;
+  min-height: 3.25rem; /* 52px */
+  padding: 0.75em 1.35em;
+  border: 2px solid transparent;
+  border-radius: var(--raio-p);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--transicao), border-color var(--transicao), color var(--transicao),
+    transform var(--transicao), box-shadow var(--transicao);
+}
+
+.botao:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--sombra-1);
+}
+
+.botao:active {
+  transform: translateY(0);
+}
+
+.botao .icone {
+  width: 1.35em;
+  height: 1.35em;
+}
+
+.botao > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.botao small {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.875em;
+  font-weight: 400;
+}
+
+.botao--primario {
+  background: var(--c-primaria);
+  color: var(--c-sobre-primaria);
+}
+
+.botao--primario:hover {
+  background: var(--c-primaria-hover);
+  color: var(--c-sobre-primaria);
+}
+
+.botao--destaque {
+  background: var(--c-destaque);
+  color: var(--c-sobre-destaque);
+  border-color: var(--c-aviso-borda);
+}
+
+.botao--destaque:hover {
+  background: var(--c-destaque-hover);
+  color: var(--c-sobre-destaque);
+}
+
+.botao--whatsapp {
+  background: var(--c-sucesso);
+  color: var(--c-sobre-sucesso);
+}
+
+.botao--whatsapp:hover {
+  background: var(--c-sucesso-hover);
+  color: var(--c-sobre-sucesso);
+}
+
+.botao--contorno {
+  background: var(--c-superficie);
+  color: var(--c-primaria-forte);
+  border-color: currentColor;
+}
+
+.botao--contorno:hover {
+  background: var(--c-primaria-suave);
+}
+
+/* Para fundos escuros (faixa de chamada e rodapé) */
+.botao--claro {
+  background: var(--c-superficie);
+  color: var(--c-primaria-forte);
+  border-color: var(--c-superficie);
+}
+
+.alto-contraste .botao--claro {
+  border-color: #fff;
+}
+
+.botao--grande {
+  min-height: 3.75rem; /* 60px */
+  padding: 0.85em 1.6em;
+  font-size: 1.125rem;
+}
+
+.botao--pequeno {
+  min-height: 2.75rem;
+  padding: 0.45em 1em;
+  font-size: 1rem;
+}
+
+.botao--bloco {
+  display: flex;
+  width: 100%;
+}
+
+/* Botões de contato da página Contato: texto alinhado à esquerda */
+.grade--botoes .botao {
+  justify-content: flex-start;
+  text-align: left;
+}
+
+.grade--botoes .botao .icone {
+  width: 1.75em;
+  height: 1.75em;
+}
+
+/* Contato ainda não confirmado: parece um botão, mas não é um link */
+.botao--indisponivel {
+  justify-content: flex-start;
+  text-align: left;
+  background: var(--c-neutro);
+  color: var(--c-sobre-neutro);
+  border: 2px dashed var(--c-borda);
+  cursor: default;
+}
+
+.botao--indisponivel:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.alto-contraste .botao {
+  border-color: currentColor;
+}
+
+/* ---------- Grupo de botões ---------- */
+.grupo-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.grupo-acoes > .botao {
+  flex: 1 1 15rem;
+}
+
+.grupo-acoes--coluna {
+  flex-direction: column;
+}
+
+.grupo-acoes--coluna > .botao {
+  flex: none;
+  width: 100%;
+}
+
+.mensagem-status {
+  margin: 0;
+  font-weight: 700;
+  color: var(--c-sucesso-forte);
+}
+
+.mensagem-status:empty {
+  display: none;
+}
+
+/* ---------- Etiquetas de status ---------- */
+.etiqueta {
+  display: inline-block;
+  padding: 0.25em 0.8em;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.etiqueta--azul,
+.etiqueta--azul-claro { background: #e3f1dc; color: #1d5a25; }
+.etiqueta--amarela { background: #ffe9a8; color: #5c4300; }
+.etiqueta--cinza { background: #e6e9ee; color: #3b4452; }
+.etiqueta--vermelha { background: #fde2e0; color: #8c1d13; }
+.etiqueta--verde { background: #ddf1e3; color: #145c2b; }
+
+.alto-contraste .etiqueta {
+  background: #000;
+  color: #ffe600;
+  border: 2px solid currentColor;
+}
+
+/* ---------- Cards ---------- */
+.card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--c-superficie);
+  border: 1px solid var(--c-borda);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra-1);
+  transition: transform var(--transicao), box-shadow var(--transicao);
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--sombra-2);
+}
+
+.card__midia {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background: var(--c-primaria-suave);
+}
+
+.card__midia img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* nunca distorce a imagem */
+}
+
+.card__corpo {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.8rem;
+  padding: 1.25rem 1.25rem 1.5rem;
+}
+
+.card__corpo > p {
+  margin: 0;
+}
+
+.card__titulo {
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+.card__resumo {
+  color: var(--c-texto-suave);
+}
+
+.card__acao {
+  margin-top: auto;
+}
+
+.card__objetivo,
+.card__alerta {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.card__objetivo .icone {
+  margin-top: 0.2em;
+  color: var(--c-primaria-forte);
+}
+
+.card__alerta {
+  font-weight: 700;
+  color: var(--c-erro);
+}
+
+.card__alerta .icone {
+  margin-top: 0.2em;
+}
+
+.card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  color: var(--c-texto-suave);
+}
+
+.card__meta time {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.card--cancelado .card__midia img {
+  filter: grayscale(1);
+  opacity: 0.75;
+}
+
+/* Data em destaque sobre a imagem (fundo sólido, contraste garantido) */
+.selo-data {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  min-width: 3.75rem;
+  padding: 0.4rem 0.7rem;
+  border-radius: 12px;
+  background: var(--c-superficie);
+  box-shadow: var(--sombra-1);
+  text-align: center;
+  line-height: 1.05;
+}
+
+.alto-contraste .selo-data {
+  border: 2px solid #fff;
+}
+
+.selo-data__dia {
+  display: block;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--c-primaria-forte);
+}
+
+.selo-data__mes {
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+/* Lista de informações com ícone + rótulo escrito */
+.info-lista {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.info-lista li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
+
+.info-lista .icone {
+  margin-top: 0.2em;
+  color: var(--c-primaria-forte);
+}
+
+.info-lista--grande {
+  gap: 0.9rem;
+  font-size: 1.1rem;
+}
+
+/* ---------- Barra de progresso das campanhas ---------- */
+.progresso {
+  padding: 1rem;
+  border-radius: var(--raio-p);
+  background: var(--c-fundo-alt);
+}
+
+.alto-contraste .progresso {
+  border: 1px solid #fff;
+}
+
+.progresso p {
+  margin: 0;
+}
+
+.progresso__barra {
+  height: 1.25rem;
+  margin: 0.6rem 0;
+  overflow: hidden;
+  border: 1px solid #c5cdbf;
+  border-radius: 999px;
+  background: #dfe5d9;
+}
+
+.alto-contraste .progresso__barra {
+  background: #000;
+  border-color: #fff;
+}
+
+.progresso__barra span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--c-primaria);
+}
+
+.progresso__porcentagem {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 700;
+  color: var(--c-sucesso-forte);
+}
+
+.progresso--sem-dados {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.progresso--sem-dados p:last-child {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  color: var(--c-texto-suave);
+}
+
+.progresso--sem-dados .icone {
+  margin-top: 0.2em;
+}
+
+/* ---------- Patrocinadores ---------- */
+.card-patrocinador__logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 2 / 1;
+  padding: 1.25rem;
+  background: #fff;
+  border-bottom: 1px solid var(--c-borda);
+}
+
+.card-patrocinador__logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.card-patrocinador__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin-top: auto;
+}
+
+.link-externo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.75rem;
+  font-weight: 700;
+}
+
+.logos-parceiros {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.logo-parceiro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.25rem;
+  background: #fff;
+  border: 1px solid var(--c-borda);
+  border-radius: var(--raio);
+  text-align: center;
+}
+
+.logo-parceiro img {
+  width: 100%;
+  max-width: 11rem;
+  aspect-ratio: 2 / 1;
+  object-fit: contain;
+}
+
+.logo-parceiro__nome {
+  font-weight: 700;
+  color: #1b2533;
+}
+
+/* ---------- Avisos ---------- */
+.alerta {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  padding: 1.25rem 1.5rem;
+  border-left: 6px solid var(--c-primaria);
+  border-radius: var(--raio-p);
+  background: var(--c-primaria-suave);
+}
+
+.alerta > .icone {
+  width: 1.75em;
+  height: 1.75em;
+  color: var(--c-primaria-forte);
+}
+
+.alerta p {
+  margin: 0.25rem 0 0;
+}
+
+.alerta--erro {
+  border-left-color: var(--c-erro);
+  background: var(--c-erro-suave);
+}
+
+.alerta--erro > .icone {
+  color: var(--c-erro);
+}
+
+.alerta--aviso {
+  border-left-color: var(--c-aviso-borda);
+  background: var(--c-destaque-suave);
+}
+
+.alerta--aviso > .icone {
+  color: var(--c-aviso-icone);
+}
+
+.alto-contraste .alerta {
+  border: 2px solid #fff;
+  border-left-width: 6px;
+}
+
+.espaco-topo .alerta {
+  margin-bottom: 0;
+}
+
+/* Conteúdo que depende de envio oficial da APAE */
+.pendente {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  max-width: 48rem;
+  padding: 1.25rem 1.5rem;
+  border: 2px dashed var(--c-primaria-media);
+  border-radius: var(--raio);
+  background: var(--c-superficie);
+  color: var(--c-texto-suave);
+}
+
+.pendente .icone {
+  width: 1.75em;
+  height: 1.75em;
+  color: var(--c-primaria-forte);
+}
+
+.pendente p {
+  margin: 0;
+}
+
+.aviso-exemplo {
+  display: flex;
+  gap: 0.5rem;
+  margin: 2rem 0 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--c-borda);
+  font-size: 1rem;
+  color: var(--c-texto-suave);
+}
+
+.aviso-exemplo .icone {
+  margin-top: 0.15em;
+}
+
+.a-confirmar {
+  font-style: italic;
+  color: var(--c-texto-suave);
+}
+
+.nota {
+  display: flex;
+  gap: 0.5rem;
+  margin: 1rem 0 0;
+  color: var(--c-texto-suave);
+}
+
+.nota .icone {
+  margin-top: 0.2em;
+}
+
+/* Lista vazia: sempre oferece um próximo passo */
+.vazio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 2.5rem 1.5rem;
+  border: 2px dashed var(--c-borda);
+  border-radius: var(--raio);
+  background: var(--c-superficie);
+  text-align: center;
+}
+
+.vazio > .icone {
+  width: 3rem;
+  height: 3rem;
+  color: var(--c-primaria-forte);
+}
+
+.vazio p {
+  max-width: 34rem;
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.vazio--grande {
+  padding: 4rem 1.5rem;
+}
+
+/* ---------- Listas ---------- */
+.lista-check {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lista-check li {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.lista-check .icone {
+  margin-top: 0.2em;
+  color: var(--c-sucesso);
+}
+
+.lista-check--grande {
+  font-size: 1.15rem;
+}
+
+.passos {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.passos li {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.passos__numero {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: var(--c-primaria);
+  color: var(--c-sobre-primaria);
+  font-weight: 700;
+}
+
+.passos li > span:last-child {
+  padding-top: 0.35rem;
+}
+
+.passos--compacto {
+  gap: 0.75rem;
+}
+
+.passos--compacto .passos__numero {
+  width: 2.1rem;
+  height: 2.1rem;
+  font-size: 1rem;
+}
+
+.passos--compacto li > span:last-child {
+  padding-top: 0.15rem;
+}
+
+/* Link "Voltar" */
+.link-voltar {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  margin-bottom: 1.5rem;
+  font-weight: 700;
+}
+
+/* Reduz movimento: sem "levantar" cards e botões */
+@media (prefers-reduced-motion: reduce) {
+  .card:hover,
+  .botao:hover,
+  .acesso-rapido__item:hover {
+    transform: none;
+  }
+}

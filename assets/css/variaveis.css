@@ -1,0 +1,135 @@
+/* =====================================================================
+   VARIÁVEIS DE DESIGN (cores, fontes, espaçamentos)
+   Paleta baseada no logotipo da APAE de Estiva Gerbi:
+   verde das folhas, amarelo da flor e cinza das mãos.
+   Todas as combinações de texto/fundo atendem ao contraste WCAG AA.
+   ===================================================================== */
+
+/* Atkinson Hyperlegible: fonte criada para leitores com baixa visão
+   (licença SIL Open Font License — arquivo em assets/fonts). */
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  src: url("../fonts/atkinson-hyperlegible-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  src: url("../fonts/atkinson-hyperlegible-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Neutros (tons quentes, inspirados no cinza das mãos do logotipo) */
+  --c-fundo: #fbfaf5;
+  --c-fundo-alt: #f1f6ec;
+  --c-superficie: #ffffff;
+  --c-texto: #1f2420;
+  --c-texto-suave: #4d5249;
+  --c-titulo: #141a14;
+  --c-borda: #d9ded3;
+  --c-neutro: #ecebe6;
+  --c-sobre-neutro: #3d4139;
+  --c-cinza-logo: #b5b2a8;
+
+  /* Verde das folhas do logotipo (cor primária, versão escurecida para contraste) */
+  --c-primaria: #2b7a33;
+  --c-primaria-forte: #1d5a25;
+  --c-primaria-hover: #236a2b;
+  --c-sobre-primaria: #ffffff;
+  --c-primaria-suave: #eaf4e4;
+  --c-primaria-media: #bfddb0;
+
+  /* Amarelo da flor do logotipo (destaque) */
+  --c-destaque: #ffc20e;
+  --c-destaque-hover: #f2a900;
+  --c-sobre-destaque: #1f2420;
+  --c-destaque-suave: #fff6d1;
+
+  /* Estados */
+  --c-sucesso: #0e7a41;
+  --c-sucesso-hover: #0a6535;
+  --c-sobre-sucesso: #ffffff;
+  --c-sucesso-suave: #e3f3e8;
+  --c-sucesso-forte: #145c2b;
+  --c-erro: #b42318;
+  --c-erro-suave: #fdecea;
+  --c-aviso-borda: #d99a00;
+  --c-aviso-icone: #7a5a00;
+
+  /* Faixas escuras (barra de acessibilidade e rodapé): verde bem escuro */
+  --c-escuro: #1f3322;
+  --c-sobre-escuro: #ffffff;
+  --c-sobre-escuro-suave: #dce8d8;
+
+  /* Links e foco */
+  --c-link: #1d5a25;
+  --c-foco: #1d5a25;
+  --c-foco-anel: #ffc20e;
+
+  /* Tipografia */
+  --fonte: "Atkinson Hyperlegible", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* Formas e sombras */
+  --raio-p: 10px;
+  --raio: 16px;
+  --raio-g: 24px;
+  --sombra-1: 0 1px 2px rgba(16, 24, 40, 0.06), 0 2px 8px rgba(16, 24, 40, 0.06);
+  --sombra-2: 0 4px 10px rgba(16, 24, 40, 0.08), 0 14px 30px rgba(16, 24, 40, 0.1);
+
+  /* Espaços */
+  --largura: 1200px;
+  --espaco-secao: clamp(3rem, 7vw, 5.5rem);
+  --transicao: 180ms ease;
+}
+
+/* ---------- Tamanho do texto (botões A− / A / A+) ----------
+   O texto principal usa 1.125rem = 18px no tamanho normal. */
+html[data-tamanho="-1"] { font-size: 93.75%; }
+html[data-tamanho="1"] { font-size: 112.5%; }
+html[data-tamanho="2"] { font-size: 125%; }
+html[data-tamanho="3"] { font-size: 137.5%; }
+html[data-tamanho="4"] { font-size: 150%; }
+
+/* ---------- Modo de alto contraste ---------- */
+html.alto-contraste {
+  --c-fundo: #000;
+  --c-fundo-alt: #000;
+  --c-superficie: #000;
+  --c-texto: #fff;
+  --c-texto-suave: #fff;
+  --c-titulo: #fff;
+  --c-borda: #fff;
+  --c-neutro: #000;
+  --c-sobre-neutro: #fff;
+  --c-primaria: #ffe600;
+  --c-primaria-forte: #ffe600;
+  --c-primaria-hover: #fff;
+  --c-sobre-primaria: #000;
+  --c-primaria-suave: #000;
+  --c-primaria-media: #fff;
+  --c-destaque: #ffe600;
+  --c-destaque-hover: #fff;
+  --c-sobre-destaque: #000;
+  --c-destaque-suave: #000;
+  --c-sucesso: #00e676;
+  --c-sucesso-hover: #fff;
+  --c-sobre-sucesso: #000;
+  --c-sucesso-suave: #000;
+  --c-sucesso-forte: #00e676;
+  --c-erro: #ff8a80;
+  --c-erro-suave: #000;
+  --c-aviso-borda: #ffe600;
+  --c-aviso-icone: #ffe600;
+  --c-escuro: #000;
+  --c-sobre-escuro: #fff;
+  --c-sobre-escuro-suave: #fff;
+  --c-link: #ffe600;
+  --c-foco: #fff;
+  --c-foco-anel: #ffe600;
+  --sombra-1: none;
+  --sombra-2: none;
+}

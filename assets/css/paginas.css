@@ -1,0 +1,582 @@
+/* =====================================================================
+   ESTILOS ESPECÍFICOS DAS PÁGINAS
+   ===================================================================== */
+
+/* ---------- Início: boas-vindas ---------- */
+.hero {
+  padding-block: clamp(2rem, 6vw, 4.5rem);
+  background: linear-gradient(180deg, var(--c-primaria-suave) 0%, var(--c-fundo) 100%);
+}
+
+.hero__grade {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+}
+
+@media (min-width: 900px) {
+  .hero__grade {
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 3rem;
+  }
+}
+
+.hero h1 {
+  margin-bottom: 0.4rem;
+  font-size: clamp(2.25rem, 1.5rem + 3.2vw, 3.5rem);
+}
+
+.hero__frase {
+  font-size: clamp(1.3rem, 1.1rem + 0.8vw, 1.6rem);
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--c-primaria-forte);
+}
+
+.hero__descricao {
+  max-width: 38rem;
+  margin-bottom: 1.75rem;
+  font-size: 1.2rem;
+}
+
+.hero__imagem img,
+.imagem-arredondada img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: var(--raio-g);
+  box-shadow: var(--sombra-2);
+}
+
+/* ---------- Início: atalhos grandes ---------- */
+.titulo-acesso {
+  margin-bottom: 1.25rem;
+  font-size: 1.5rem;
+  text-align: center;
+}
+
+.acesso-rapido {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.acesso-rapido__item {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  column-gap: 1rem;
+  min-height: 6rem;
+  height: 100%;
+  padding: 1.25rem;
+  border: 2px solid var(--c-borda);
+  border-radius: var(--raio);
+  background: var(--c-superficie);
+  color: var(--c-titulo);
+  text-decoration: none;
+  box-shadow: var(--sombra-1);
+  transition: transform var(--transicao), border-color var(--transicao), box-shadow var(--transicao);
+}
+
+.acesso-rapido__item:hover {
+  transform: translateY(-2px);
+  border-color: var(--c-primaria);
+  box-shadow: var(--sombra-2);
+}
+
+.acesso-rapido__icone {
+  display: grid;
+  grid-row: span 2;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  background: var(--c-primaria);
+  color: var(--c-sobre-primaria);
+}
+
+.acesso-rapido__icone .icone {
+  width: 1.6rem;
+  height: 1.6rem;
+}
+
+.acesso-rapido__titulo {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.acesso-rapido__texto {
+  font-size: 1rem;
+  color: var(--c-texto-suave);
+}
+
+/* ---------- Fotos das atividades ---------- */
+.foto-atividade {
+  margin: 0;
+  overflow: hidden;
+  background: var(--c-superficie);
+  border: 1px solid var(--c-borda);
+  border-radius: var(--raio);
+}
+
+.foto-atividade img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.foto-atividade figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 1rem 1.25rem 1.25rem;
+}
+
+.foto-atividade strong {
+  font-size: 1.15rem;
+  color: var(--c-titulo);
+}
+
+.foto-atividade span {
+  color: var(--c-texto-suave);
+}
+
+/* ---------- Sobre ---------- */
+.texto-corrido {
+  max-width: 46rem;
+}
+
+.texto-destaque {
+  max-width: 46rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--c-titulo);
+}
+
+.destaque-info {
+  margin-top: 1.5rem;
+  padding: 1.25rem 1.5rem;
+  border-left: 6px solid var(--c-destaque);
+  border-radius: var(--raio-p);
+  background: var(--c-destaque-suave);
+}
+
+.alto-contraste .destaque-info {
+  border: 2px solid #fff;
+  border-left: 6px solid var(--c-destaque);
+}
+
+.destaque-info h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.2rem;
+}
+
+.destaque-info .icone {
+  color: var(--c-aviso-icone);
+}
+
+.destaque-info p:last-child {
+  margin: 0;
+}
+
+.pilar {
+  padding: 1.75rem;
+  background: var(--c-superficie);
+  border: 1px solid var(--c-borda);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra-1);
+}
+
+.pilar__icone {
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  margin-bottom: 1rem;
+  border-radius: 50%;
+  background: var(--c-primaria-suave);
+  color: var(--c-primaria-forte);
+}
+
+.alto-contraste .pilar__icone {
+  border: 2px solid #fff;
+}
+
+.pilar__icone .icone {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+.pilar h3 {
+  font-size: 1.35rem;
+}
+
+.pilar p:last-child {
+  margin: 0;
+}
+
+.pilar__pendente {
+  display: flex;
+  gap: 0.5rem;
+  font-style: italic;
+  color: var(--c-texto-suave);
+}
+
+.pilar__pendente .icone {
+  margin-top: 0.2em;
+}
+
+/* ---------- Páginas de detalhe (evento, campanha, notícia) ---------- */
+.detalhe__grade {
+  display: grid;
+  gap: 2rem;
+}
+
+@media (min-width: 960px) {
+  .detalhe__grade {
+    grid-template-columns: minmax(0, 1fr) 23rem;
+    align-items: start;
+  }
+}
+
+.detalhe__imagem {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  margin-bottom: 2rem;
+  object-fit: cover;
+  border-radius: var(--raio);
+}
+
+.detalhe__principal h2,
+.artigo h2 {
+  margin-top: 2rem;
+  font-size: 1.6rem;
+}
+
+.detalhe__principal h2:first-of-type {
+  margin-top: 0;
+}
+
+.caixa-info {
+  display: grid;
+  gap: 1.25rem;
+  padding: 1.5rem;
+  background: var(--c-superficie);
+  border: 1px solid var(--c-borda);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra-1);
+}
+
+.caixa-info > p {
+  margin: 0;
+}
+
+.caixa-info__titulo {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.artigo {
+  max-width: 50rem;
+  margin-inline: auto;
+}
+
+.artigo .card__meta {
+  margin-bottom: 1.25rem;
+}
+
+.artigo .grupo-acoes {
+  margin-top: 2rem;
+}
+
+/* ---------- Como ajudar ---------- */
+.forma-ajuda {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.75rem;
+  background: var(--c-superficie);
+  border: 1px solid var(--c-borda);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra-1);
+}
+
+.forma-ajuda:target,
+.forma-ajuda:focus {
+  outline: none;
+  box-shadow: 0 0 0 4px var(--c-destaque), var(--sombra-2);
+}
+
+.forma-ajuda > p {
+  margin: 0;
+}
+
+.forma-ajuda__topo {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.forma-ajuda__topo h3 {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+.forma-ajuda__icone {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 50%;
+  background: var(--c-primaria-suave);
+  color: var(--c-primaria-forte);
+}
+
+.alto-contraste .forma-ajuda__icone {
+  border: 2px solid #fff;
+}
+
+.forma-ajuda__icone .icone {
+  width: 1.6rem;
+  height: 1.6rem;
+}
+
+.forma-ajuda__subtitulo {
+  margin: 0;
+}
+
+.forma-ajuda .grupo-acoes {
+  margin-top: auto;
+  padding-top: 0.5rem;
+}
+
+.pix {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1.25rem;
+  border-radius: var(--raio-p);
+  background: var(--c-primaria-suave);
+}
+
+.pix p {
+  margin: 0;
+}
+
+.pix__chave {
+  padding: 0.75rem 1rem;
+  border: 2px dashed var(--c-primaria);
+  border-radius: 8px;
+  background: var(--c-superficie);
+  font-size: 1.4rem;
+  font-weight: 700;
+  word-break: break-all;
+}
+
+.pix__dica {
+  display: flex;
+  gap: 0.5rem;
+  font-size: 1rem;
+}
+
+.lista-campanhas {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lista-campanhas__item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem;
+  background: var(--c-superficie);
+  border: 1px solid var(--c-borda);
+  border-radius: var(--raio);
+}
+
+.lista-campanhas__item > div {
+  flex: 1 1 20rem;
+}
+
+.lista-campanhas__item h3 {
+  margin: 0 0 0.25rem;
+}
+
+.lista-campanhas__item p {
+  margin: 0;
+  color: var(--c-texto-suave);
+}
+
+/* ---------- Contato ---------- */
+.cartao-info {
+  display: flex;
+  gap: 1rem;
+  padding: 1.5rem;
+  background: var(--c-superficie);
+  border: 1px solid var(--c-borda);
+  border-radius: var(--raio);
+}
+
+.cartao-info > .icone {
+  width: 2rem;
+  height: 2rem;
+  color: var(--c-primaria-forte);
+}
+
+.cartao-info > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.cartao-info h3 {
+  margin: 0 0 0.25rem;
+  font-size: 1.15rem;
+}
+
+.cartao-info p {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.mapa {
+  overflow: hidden;
+  height: clamp(20rem, 45vw, 30rem);
+  background: var(--c-primaria-suave);
+  border: 1px solid var(--c-borda);
+  border-radius: var(--raio);
+}
+
+.mapa iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* ---------- Privacidade (texto) ---------- */
+.texto-legal {
+  max-width: 48rem;
+}
+
+.texto-legal h2 {
+  margin-top: 2.25rem;
+  font-size: 1.5rem;
+}
+
+.texto-legal ul {
+  padding-left: 1.25rem;
+}
+
+.texto-legal li {
+  margin-bottom: 0.5rem;
+}
+
+/* ---------- Sobre: diretoria ---------- */
+.lista-diretoria {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lista-diretoria li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 1.1rem 1.25rem;
+  background: var(--c-superficie);
+  border: 1px solid var(--c-borda);
+  border-left: 5px solid var(--c-primaria);
+  border-radius: var(--raio-p);
+}
+
+.lista-diretoria__cargo {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--c-primaria-forte);
+}
+
+.lista-diretoria__nome {
+  font-size: 1.15rem;
+  color: var(--c-titulo);
+}
+
+/* ---------- Link "Ver fotos" nas atividades ---------- */
+.foto-atividade__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  margin-top: 0.25rem;
+  font-weight: 700;
+  color: var(--c-link);
+}
+
+.foto-atividade .foto-atividade__link span {
+  color: inherit;
+}
+
+/* ---------- Galeria de fotos (detalhe do evento) ---------- */
+.galeria-fotos {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+  margin: 0 0 2rem;
+  padding: 0;
+  list-style: none;
+}
+
+.galeria-fotos__item {
+  margin: 0;
+  overflow: hidden;
+  background: var(--c-superficie);
+  border: 1px solid var(--c-borda);
+  border-radius: var(--raio);
+}
+
+.galeria-fotos__item img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.galeria-fotos__item figcaption a {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0.5rem 1rem;
+  font-weight: 700;
+}
+
+/* ---------- Foto da diretoria (Sobre) ---------- */
+.foto-diretoria {
+  max-width: 40rem;
+  margin: 0 0 1.75rem;
+}
+
+.foto-diretoria img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: var(--raio);
+  box-shadow: var(--sombra-1);
+}
+
+.foto-diretoria figcaption {
+  margin-top: 0.6rem;
+  color: var(--c-texto-suave);
+}
